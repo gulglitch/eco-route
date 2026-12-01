@@ -138,24 +138,6 @@ CREATE TABLE stg_charging_stations (
 COMMENT ON TABLE stg_charging_stations IS 'Staging: EV Charging Stations from NY State Open Data (will filter for NYC)';
 
 -- ============================================================================
--- 5. STAGING: Data Quality Reject Table
--- Purpose: Store rows that fail data quality checks
--- ============================================================================
-
-DROP TABLE IF EXISTS stg_data_quality_rejects CASCADE;
-
-CREATE TABLE stg_data_quality_rejects (
-    reject_id SERIAL PRIMARY KEY,
-    source_table VARCHAR(100) NOT NULL,
-    reject_reason VARCHAR(500) NOT NULL,
-    rejected_row TEXT,
-    reject_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    batch_id VARCHAR(50)
-);
-
-COMMENT ON TABLE stg_data_quality_rejects IS 'Bad rows rejected during data quality checks';
-
--- ============================================================================
 -- Create Indexes for Performance
 -- ============================================================================
 
